@@ -8,8 +8,7 @@ const nav = ["about", "projects", "skills", "contact"];
 const delay = (i: number) => ({ "--d": i } as React.CSSProperties);
 
 export default function Home() {
-  const initials = profile.name.split(" ").map((w) => w[0]).join("");
-  const allSkills = skills.flatMap((g) => g.items);
+  const firstName = profile.name.split(" ")[0];
 
   return (
     <>
@@ -17,7 +16,7 @@ export default function Home() {
 
       <header className="nav">
         <a href="#top" className="logo" aria-label="Back to top">
-          <span>&lt;</span>{initials}<span>/&gt;</span>
+          <span>&lt;</span>{firstName} <span>/&gt;</span>
         </a>
         <nav className="nav-links">
           {nav.map((id, i) => (
@@ -26,6 +25,11 @@ export default function Home() {
             </a>
           ))}
         </nav>
+        {profile.cvUrl && (
+          <a className="nav-cv" href={profile.cvUrl} target="_blank" rel="noreferrer">
+            CV <span>↓</span>
+          </a>
+        )}
         <ThemeToggle />
       </header>
 
@@ -53,10 +57,12 @@ export default function Home() {
               <p className="tagline load" style={delay(5)}>{profile.tagline}</p>
               <div className="actions load" style={delay(6)}>
                 <a className="btn" href="#projects">View projects <span>→</span></a>
-                <a className="btn btn-ghost" href="#contact">Get in touch</a>
                 {profile.cvUrl && (
-                  <a className="btn btn-ghost" href={profile.cvUrl} target="_blank" rel="noreferrer">Download CV</a>
+                  <a className="btn btn-ghost" href={profile.cvUrl} target="_blank" rel="noreferrer">
+                    Download CV <span>↓</span>
+                  </a>
                 )}
+                <a className="btn btn-ghost" href="#contact">Get in touch</a>
               </div>
             </div>
 
@@ -87,15 +93,6 @@ export default function Home() {
             <i />
           </a>
         </section>
-
-        {/* ================= MARQUEE ================= */}
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[...allSkills, ...allSkills].map((s, i) => (
-              <span key={i}>{s} <b>✦</b></span>
-            ))}
-          </div>
-        </div>
 
         {/* ================= ABOUT ================= */}
         <section id="about" className="section">
@@ -130,9 +127,9 @@ export default function Home() {
               <h2>Selected projects</h2>
             </div>
             <ul className="projects">
-              {projects.map((p, i) => (
-                <li key={p.title} className="reveal" style={delay(i)}>
-                  <a href={p.url} target="_blank" rel="noreferrer" className="project">
+              {projects.map((p, i) => {
+                const row = (
+                  <>
                     <span className="project-num">{String(i + 1).padStart(2, "0")}</span>
                     <span className="project-main">
                       <span className="project-title">{p.title}</span>
@@ -140,10 +137,19 @@ export default function Home() {
                     </span>
                     <span className="project-tag">{p.tag}</span>
                     <span className="project-year">{p.year}</span>
-                    <span className="project-arrow">↗</span>
-                  </a>
-                </li>
-              ))}
+                    <span className="project-arrow">{p.url ? "↗" : ""}</span>
+                  </>
+                );
+                return (
+                  <li key={p.title} className="reveal" style={delay(i)}>
+                    {p.url ? (
+                      <a href={p.url} target="_blank" rel="noreferrer" className="project">{row}</a>
+                    ) : (
+                      <div className="project project-static">{row}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -185,6 +191,11 @@ export default function Home() {
               <CopyEmail email={contact.email} />
             </div>
             <div className="socials reveal">
+              {profile.cvUrl && (
+                <a className="social-cv" href={profile.cvUrl} target="_blank" rel="noreferrer">
+                  Download CV <span>↓</span>
+                </a>
+              )}
               {contact.links.map((l) => (
                 <a key={l.label} href={l.url} target="_blank" rel="noreferrer">
                   {l.label} <span>↗</span>

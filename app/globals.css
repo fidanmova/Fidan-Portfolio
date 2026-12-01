@@ -208,7 +208,7 @@ ul { list-style: none; }
 .kicker { font-family: var(--font-mono); font-size: 1rem; color: var(--ink-soft); }
 
 .hero-name {
-  font-size: clamp(3.4rem, 10vw, 8.2rem);
+  font-size: clamp(4rem, 14vw, 11rem);
   line-height: 0.92;
   letter-spacing: -0.055em;
   font-weight: 700;
@@ -314,31 +314,6 @@ ul { list-style: none; }
 .scroll-hint i { width: 1px; height: 38px; background: var(--ink); transform-origin: top; animation: drip 2s var(--ease) infinite; }
 
 /* =========================================================
-   MARQUEE
-   ========================================================= */
-.marquee {
-  background: var(--bg-main);
-  color: var(--gold);
-  overflow: hidden;
-  padding: 18px 0;
-  border-block: 1px solid var(--border-color);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee span {
-  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  padding-right: 34px;
-}
-.marquee b { color: var(--silver); font-weight: 400; padding-left: 34px; }
-
-/* =========================================================
    SECTIONS
    ========================================================= */
 .section { padding: 120px 0; }
@@ -421,9 +396,10 @@ ul { list-style: none; }
 .project:hover .project-info { color: var(--text-secondary); }
 .project:hover .project-tag { color: var(--silver); }
 .project:hover .project-arrow { background: var(--gold); color: var(--bg-main); border-color: var(--gold); transform: rotate(45deg); }
+.project-static .project-arrow { visibility: hidden; }
 
 /* Skills */
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .skill-group {
   padding: 30px;
   border: 1px solid var(--line);
@@ -557,7 +533,6 @@ ul { list-style: none; }
 @keyframes rise { to { transform: translateY(0); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.8); opacity: 0; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -574,6 +549,9 @@ ul { list-style: none; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .code-card { max-width: 520px; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+@media (max-width: 720px) {
   .skills { grid-template-columns: 1fr; }
 }
 
@@ -590,4 +568,34 @@ ul { list-style: none; }
   .project-num, .project-year { display: none; }
   .project-tag { grid-row: 2; justify-self: start; }
   .contact { padding: 96px 0 84px; }
+}
+
+/* =========================================================
+   CV BUTTONS
+   ========================================================= */
+.nav-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--bg-main);
+  color: var(--gold);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.nav-cv span { display: inline-block; transition: transform 0.3s var(--ease); }
+.nav-cv:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(23, 25, 29, 0.6); }
+.nav-cv:hover span { transform: translateY(2px); }
+
+.btn[href$=".pdf"]:hover span { transform: translateY(3px); }
+
+.socials .social-cv { background: var(--gold); color: var(--bg-main); border-color: var(--gold); font-weight: 700; }
+.socials .social-cv:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+.socials .social-cv:hover span { transform: translateY(2px); }
+
+@media (max-width: 720px) {
+  .nav-cv { padding: 6px 12px; font-size: 0.75rem; }
 }
