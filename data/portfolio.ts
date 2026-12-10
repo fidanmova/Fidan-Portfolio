@@ -16,8 +16,8 @@ export const profile = {
   stack: ["React", "Next.js", "TypeScript", "Node.js"],
   // Put a file like /public/cv.pdf and set "/cv.pdf" here, or leave "" to hide the button
   cvUrl: "/cv.pdf",
-  // Background the site starts with: "yellow" or "silver" (visitors can switch with the toggle)
-  defaultTheme: "yellow" as "yellow" | "silver",
+  // Background the site starts with: "orange" or "silver" (visitors can switch with the toggle)
+  defaultTheme: "orange" as "orange" | "silver",
 };
 
 export const about = [
@@ -54,6 +54,12 @@ export const projects: Project[] = [
     info: "Standalone feedback form that lets WSP users give anonymous feedback on services and Single Digital Gateway (SDG) information.",
     tag: "Microfrontend",
     url: "https://service.wirtschaft.nrw/",
+  },
+  {
+    title: "Quinn",
+    info: "Personal project: a website for an artist and designer, designed and built by me.",
+    tag: "Personal Project",
+    url: "https://quinn-mocha.vercel.app/",
   },
   {
     title: "Etud Film",

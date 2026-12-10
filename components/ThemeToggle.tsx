@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const themes = [
-  { id: "yellow", label: "Yellow background", color: "#E5C77B" },
+  { id: "orange", label: "Orange background", color: "#FF4A1C" },
   { id: "silver", label: "Silver background", color: "#C0C4CC" },
 ];
 
@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<string>("");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || "yellow");
+    setTheme(document.documentElement.dataset.theme || "orange");
   }, []);
 
   const choose = (id: string) => {

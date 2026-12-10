@@ -9,13 +9,14 @@
   --text-primary: #F5F5F5;
   --text-secondary: #AEB4BE;
 
-  --gold: #E5C77B;
-  --gold-hover: #D4AF37;
+  /* accent colour (was gold) */
+  --gold: #FF4A1C;
+  --gold-hover: #E63F14;
   --silver: #C0C4CC;
 
   --border-color: #3A3E46;
 
-  --gold-gradient: linear-gradient(90deg, #B89550, #E5C77B, #F3E2AE);
+  --gold-gradient: linear-gradient(90deg, #E63F14, #FF4A1C, #FF7A52);
 
   --font-sans: system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
@@ -23,23 +24,25 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---- Background themes (switched by the toggle in the nav) ---- */
-[data-theme="yellow"] {
-  --page: #E5C77B;
-  --page-deep: #D9B862;     /* slightly darker yellow for hovers / chips */
-  --accent: #B89550;
-}
-[data-theme="silver"] {
-  --page: #C0C4CC;
-  --page-deep: #AFB4BD;
-  --accent: #6B717C;
-}
-
-/* Text on the light page */
+/* Text on the coloured page */
 :root {
   --ink: var(--bg-main);
   --ink-soft: #3A3E46;
   --line: rgba(23, 25, 29, 0.18);
+}
+
+/* ---- Background themes (switched by the toggle in the nav) ---- */
+html[data-theme="orange"] {
+  --page: #FF4A1C;
+  --page-deep: #E63F14;
+  --accent: #4A1305;       /* deep brown-red: readable on orange */
+  --ink-soft: #2A1712;     /* darker secondary text so it stays readable on orange */
+  --line: rgba(23, 25, 29, 0.28);
+}
+html[data-theme="silver"] {
+  --page: #C0C4CC;
+  --page-deep: #AFB4BD;
+  --accent: #6B717C;
 }
 
 /* =========================================================
@@ -290,7 +293,7 @@ ul { list-style: none; }
 .code-top i:nth-child(3) { background: #7FB77E; }
 .code-top span { margin-left: 10px; font-size: 0.78rem; color: var(--text-secondary); }
 .code-card pre { padding: 22px 24px 26px; white-space: pre-wrap; word-break: break-word; }
-.t-k { color: var(--gold-hover); }
+.t-k { color: #FF8A66; }
 .t-v { color: var(--text-primary); }
 .t-p { color: var(--silver); }
 .t-s { color: var(--gold); }

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before the page paints: applies the saved background choice (no flash) and enables animations.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="yellow"||t==="silver")document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")`;
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="orange"||t==="silver")document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
