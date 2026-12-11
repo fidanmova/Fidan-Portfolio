@@ -76,8 +76,8 @@ export const projects: Project[] = [
 export const skills: { group: string; items: string[] }[] = [
   { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind"] },
   { group: "Backend", items: ["Node.js", "Express", "REST APIs", "MongoDB", "PostgreSQL"] },
-  { group: "Tools", items: ["Git", "GitHub", "VS Code", "Vercel", "Figma"] },
-  { group: "AI", items: ["Claude AI", "Building apps with Claude"] },
+  { group: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "Vercel", "Figma", "Agile", "Scrum"] },
+  { group: "AI", items: ["Claude AI", "Building apps with Claude", "GitHub Copilot"] },
 ];
 
 export const contact = {
