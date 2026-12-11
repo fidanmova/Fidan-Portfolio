@@ -73,7 +73,7 @@ ul { list-style: none; }
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -120,7 +120,7 @@ ul { list-style: none; }
   position: absolute;
   left: 12px; right: 12px; bottom: 2px;
   height: 2px;
-  background: var(--ink);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s var(--ease);
@@ -210,7 +210,7 @@ ul { list-style: none; }
   height: 1.1em;
   margin-left: 3px;
   vertical-align: text-bottom;
-  background: var(--ink);
+  background: var(--accent);
   animation: blink 1s steps(1) infinite;
 }
 
@@ -230,17 +230,17 @@ ul { list-style: none; }
   font-weight: 700;
   padding: 15px 28px;
   border-radius: 999px;
-  background: var(--bg-main);
-  color: var(--text-primary);
-  border: 2px solid var(--bg-main);
+  background: var(--gold);
+  color: var(--ice);
+  border: 2px solid var(--gold);
   overflow: hidden;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), color 0.3s;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), color 0.3s, background 0.3s, border-color 0.3s;
 }
 .btn span { transition: transform 0.3s var(--ease); }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--carbon) 55%, transparent); color: var(--gold-light); }
+.btn:hover { transform: translateY(-3px); background: var(--gold-hover); border-color: var(--gold-hover); box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--ultramarine) 75%, transparent); }
 .btn:hover span { transform: translateX(4px); }
-.btn-ghost { background: transparent; color: var(--ink); }
-.btn-ghost:hover { background: var(--bg-main); color: var(--text-primary); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { background: var(--bg-main); border-color: var(--bg-main); color: var(--text-primary); box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--carbon) 55%, transparent); }
 
 /* Code editor card */
 .code-card {
@@ -312,7 +312,7 @@ ul { list-style: none; }
 .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: start; }
 .about-text p { font-size: clamp(1.2rem, 2.1vw, 1.5rem); line-height: 1.55; margin-bottom: 22px; }
 .about-text p:first-child::first-letter { font-weight: 700; }
-.facts { border-top: 1px solid var(--ink); }
+.facts { border-top: 2px solid var(--accent); }
 .fact {
   display: flex;
   justify-content: space-between;
@@ -324,7 +324,7 @@ ul { list-style: none; }
 .fact dd { font-weight: 700; text-align: right; }
 
 /* Projects */
-.projects { border-top: 1px solid var(--ink); }
+.projects { border-top: 2px solid var(--accent); }
 .project {
   position: relative;
   display: grid;
@@ -340,7 +340,7 @@ ul { list-style: none; }
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--bg-main);
+  background: var(--gold);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 0.45s var(--ease);
@@ -371,11 +371,12 @@ ul { list-style: none; }
   font-size: 1rem;
   transition: transform 0.45s var(--ease), background 0.45s, color 0.45s, border-color 0.45s;
 }
+.project:hover { color: var(--ice); }
 .project:hover .project-num,
-.project:hover .project-year { color: var(--gold-light); }
-.project:hover .project-info { color: var(--text-secondary); }
-.project:hover .project-tag { color: var(--silver); }
-.project:hover .project-arrow { background: var(--gold); color: var(--ice); border-color: var(--gold); transform: rotate(45deg); }
+.project:hover .project-year,
+.project:hover .project-info,
+.project:hover .project-tag { color: color-mix(in srgb, var(--ice) 85%, var(--ultramarine)); }
+.project:hover .project-arrow { background: var(--ice); color: var(--ultramarine); border-color: var(--ice); transform: rotate(45deg); }
 .project-static .project-arrow { visibility: hidden; }
 
 /* Skills */
@@ -403,16 +404,20 @@ ul { list-style: none; }
 }
 .skill-group h3 span { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400; color: var(--accent); }
 .skill-group ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.name-dot { color: var(--ultramarine); }
+
 .skill-group li {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  padding: 6px 12px;
+  font-weight: 500;
+  padding: 6px 13px;
   border-radius: 8px;
-  background: var(--bg-main);
-  color: var(--text-primary);
-  transition: color 0.25s, transform 0.25s var(--ease);
+  border: 1.5px solid var(--ultramarine);
+  background: transparent;
+  color: var(--ultramarine);
+  transition: color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
 }
-.skill-group li:hover { color: var(--gold-light); transform: translateY(-2px); }
+.skill-group li:hover { background: var(--ultramarine); color: var(--ice); transform: translateY(-2px); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--ultramarine) 80%, transparent); }
 
 /* =========================================================
    CONTACT (dark block)
@@ -422,7 +427,7 @@ ul { list-style: none; }
   color: var(--text-primary);
   padding: 130px 0 110px;
 }
-.contact .label { color: var(--text-secondary); }
+.contact .label { color: var(--gold-light); }
 .contact-title { max-width: 900px; margin: 16px 0 24px; }
 .contact-title em {
   font-style: normal;

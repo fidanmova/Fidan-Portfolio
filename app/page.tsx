@@ -43,9 +43,12 @@ export default function Home() {
               )}
               <p className="kicker load" style={delay(1)}>Hi, I&apos;m</p>
               <h1 className="hero-name">
-                {profile.name.split(" ").map((w, i) => (
+                {profile.name.split(" ").map((w, i, all) => (
                   <span className="word" key={w}>
-                    <span style={delay(i + 2)}>{w}</span>
+                    <span style={delay(i + 2)}>
+                      {w}
+                      {i === all.length - 1 && <span className="name-dot">.</span>}
+                    </span>
                   </span>
                 ))}
               </h1>
