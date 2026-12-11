@@ -16,8 +16,6 @@ export const profile = {
   stack: ["React", "Next.js", "TypeScript", "Node.js"],
   // Put a file like /public/cv.pdf and set "/cv.pdf" here, or leave "" to hide the button
   cvUrl: "/Fidan_Resume.pdf",
-  // Background the site starts with: "orange" or "silver" (visitors can switch with the toggle)
-  defaultTheme: "orange" as "orange" | "silver",
 };
 
 export const about = [

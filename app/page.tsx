@@ -1,5 +1,4 @@
 import { profile, about, facts, projects, skills, contact } from "@/data/portfolio";
-import ThemeToggle from "@/components/ThemeToggle";
 import Typer from "@/components/Typer";
 import Effects from "@/components/Effects";
 import CopyEmail from "@/components/CopyEmail";
@@ -30,7 +29,6 @@ export default function Home() {
             CV <span>↓</span>
           </a>
         )}
-        <ThemeToggle />
       </header>
 
       <main id="top">

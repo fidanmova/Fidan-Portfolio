@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   description: profile.tagline,
 };
 
-// Runs before the page paints: applies the saved background choice (no flash) and enables animations.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="orange"||t==="silver")document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")`;
+// Turns on the load / scroll animations (without JS everything is simply visible).
+const jsScript = `document.documentElement.classList.add("js")`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme={profile.defaultTheme} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
