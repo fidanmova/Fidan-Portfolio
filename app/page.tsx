@@ -26,7 +26,7 @@ export default function Home() {
           ))}
         </nav>
         {profile.cvUrl && (
-          <a className="nav-cv" href={profile.cvUrl} target="_blank" rel="noreferrer">
+          <a className="nav-cv" href={profile.cvUrl} download>
             CV <span>↓</span>
           </a>
         )}
@@ -58,7 +58,7 @@ export default function Home() {
               <div className="actions load" style={delay(6)}>
                 <a className="btn" href="#projects">View projects <span>→</span></a>
                 {profile.cvUrl && (
-                  <a className="btn btn-ghost" href={profile.cvUrl} target="_blank" rel="noreferrer">
+                  <a className="btn btn-ghost" href={profile.cvUrl} download>
                     Download CV <span>↓</span>
                   </a>
                 )}
@@ -192,7 +192,7 @@ export default function Home() {
             </div>
             <div className="socials reveal">
               {profile.cvUrl && (
-                <a className="social-cv" href={profile.cvUrl} target="_blank" rel="noreferrer">
+                <a className="social-cv" href={profile.cvUrl} download>
                   Download CV <span>↓</span>
                 </a>
               )}
